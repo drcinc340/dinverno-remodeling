@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jessica Calls Dashboard — Dinverno Remodeling &amp; Construction</title>
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0f172a; color:#f8fafc; display:flex; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:20px; }
+    .card { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:32px 24px; max-width:420px; width:100%; box-shadow:0 20px 40px rgba(0,0,0,0.4); }
+    .badge { display:inline-block; background:#38bdf8; color:#0f172a; font-weight:800; font-size:12px; padding:4px 12px; border-radius:999px; margin-bottom:14px; letter-spacing:0.5px; }
+    h1 { font-size:20px; margin:0 0 8px; color:#fff; }
+    p { font-size:14px; color:#94a3b8; margin:0 0 20px; }
+    .spinner { width:36px; height:36px; border:3px solid #334155; border-top-color:#38bdf8; border-radius:50%; animation:spin 0.8s linear infinite; margin:0 auto; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">LIVE AI CALL TRIAGE</div>
+    <h1>Jessica Calls Dashboard</h1>
+    <p>Connecting to live Dinverno Remodeling server...</p>
+    <div class="spinner"></div>
+  </div>
+  <script>
+    (async function() {
+      let base = 'https://catalogue-cardiac-courage-caused.trycloudflare.com';
+      const sources = [
+        'https://raw.githubusercontent.com/drcinc340/dinverno-remodeling/main/tunnel.json?t=' + Date.now(),
+        'https://drcinc340.github.io/dinverno-remodeling/tunnel.json?t=' + Date.now()
+      ];
+      for (const src of sources) {
+        try {
+          const res = await fetch(src, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.tunnelUrl && data.tunnelUrl.startsWith('https://')) {
+              base = data.tunnelUrl.replace(/\/$/, '');
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+      window.location.replace(base + '/jessica-calls');
+    })();
+  </script>
+</body>
+</html>
