@@ -39,6 +39,10 @@
           if (data && data.tunnelUrl) base = data.tunnelUrl.replace(/\/$/, '');
         }
       } catch (e) {}
+      if (/jessica/i.test(window.location.pathname)) {
+        window.location.replace(base + '/jessica-calls');
+        return;
+      }
       const target = phone ? (base + '/k/' + phone) : (base + '/schedule');
       window.location.replace(target);
     })();
